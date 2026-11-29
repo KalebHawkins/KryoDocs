@@ -8,8 +8,9 @@
   summary: automates the jerry box in go
   page: https://github.com/KalebHawkins/warcat
 - name: kryostats
-  status: next
+  status: done
   summary: stats for this site, nightly
+  page: https://github.com/KalebHawkins/kryostats
 - name: proclist
   status: planned
   summary: processes + modules
