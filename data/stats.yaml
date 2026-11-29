@@ -1,30 +1,26 @@
-# Numbers shown on the home page. Edited by hand for now; kryostats will
-# generate this file later.
-updated: "2026-11-25"
+updated: "2026-11-28"
 activity_year: 2026
-
 htb:
-  profile: https://app.hackthebox.com/users/2115544
-  level: 55
-  xp: 1496
-  xp_next: 1542
-  rank: Professional
-  machines: 13
-  sherlocks: 1
-  challenges: 4
-  challenge_breakdown: "gamepwn 3 · rev 1"
-  academy_modules: 38
-  academy_paths: 3
-
+    profile: https://app.hackthebox.com/users/2115544
+    level: 55
+    xp: 1496
+    xp_next: 1542
+    rank: Professional
+    machines: 13
+    sherlocks: 1
+    challenges: 4
+    challenge_breakdown: gamepwn 3 · rev 1
+    academy_modules: 38
+    academy_paths: 3
 github:
-  profile: https://github.com/KalebHawkins
-  since: 2015
-  repos: 11
-  go_repos: 8
-  recent:
-    - name: hxd
-      date: "2026-11-25"
-    - name: kryostate
-      date: "2026-11-19"
-    - name: zero
-      date: "2026-11-07"
+    profile: https://github.com/KalebHawkins
+    since: 2015
+    repos: 13
+    go_repos: 10
+    recent:
+        - name: kryostats
+          date: "2026-11-27"
+        - name: KryoDocs
+          date: "2026-11-27"
+        - name: warcat
+          date: "2026-11-26"
