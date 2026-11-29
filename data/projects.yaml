@@ -6,11 +6,11 @@
 - name: warcat
   status: done
   summary: automates the jerry box in go
-  page: https://github.com/KalebHawkins/warcat
+  page: projects/warcat/
 - name: kryostats
   status: done
   summary: stats for this site, nightly
-  page: https://github.com/KalebHawkins/kryostats
+  page: projects/kryostats/
 - name: proclist
   status: planned
   summary: processes + modules

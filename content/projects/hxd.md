@@ -21,13 +21,3 @@ $ hxd -f game.exe -s 0x40 -n 48
 | `-f`, `--file` | File to dump |
 | `-s`, `--offset` | Start offset, decimal or prefixed (`0x40`, `0o100`) |
 | `-n`, `--length` | Maximum bytes to dump |
-
-## What I learned building it
-
-The read loop is the core of the tool. `Read` can return fewer bytes than the buffer holds, so every step uses `buf[:n]`, never the whole buffer. Getting that wrong produced a size check that counted 224 bytes in a 203-byte file.
-
-`-n` wraps the file in `io.LimitReader` instead of adding counting logic to the loop. `-s` uses `Seek`, and the offset column starts from the position `Seek` returns, so the labels always match the file.
-
-The first version wrote each byte straight to stdout. Dumping a 4 MB file took 26.5 seconds. Building each line in a `strings.Builder` and writing once per line brought it to 1.7 seconds.
-
-The dump function takes an `io.Reader` and an `io.Writer`, so it does not care whether the bytes come from a file, stdin, or another process's memory. That last one is where this is heading.
