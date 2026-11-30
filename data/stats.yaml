@@ -1,4 +1,4 @@
-updated: "2026-11-29"
+updated: "2026-11-30"
 activity_year: 2026
 htb:
     profile: https://app.hackthebox.com/users/2115544
@@ -6,7 +6,7 @@ htb:
     xp: 1496
     xp_next: 1542
     rank: Professional
-    machines: 13
+    machines: 14
     sherlocks: 1
     challenges: 4
     challenge_breakdown: gamepwn 3 · rev 1
@@ -19,7 +19,7 @@ github:
     go_repos: 11
     recent:
         - name: KryoDocs
-          date: "2026-11-29"
+          date: "2026-11-30"
         - name: kryostats
           date: "2026-11-29"
         - name: clips
