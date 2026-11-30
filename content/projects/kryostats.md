@@ -2,6 +2,8 @@
 title: kryostats
 date: 2026-11-29
 description: Pulls my HackTheBox and GitHub stats into this site, nightly.
+repo: https://github.com/KalebHawkins/kryostats
+lastmod: 2026-11-29T16:56:54Z
 tags: [go, tools]
 ---
 

@@ -41,14 +41,19 @@ jobs:
           HTB_USERID: ${{ secrets.HTB_USERID }}
         run: go run github.com/KalebHawkins/kryostats@latest --out data/stats.yaml
 
+      - name: Update project push dates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pwsh scripts/Update-PushDates.ps1
+
       - name: Commit if changed
         run: |
-          if git diff --quiet data/stats.yaml; then
+          if git diff --quiet data/stats.yaml content/projects; then
             echo "no change - nothing to commit"
           else
             git config user.name  "kryostats-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/stats.yaml
+            git add data/stats.yaml content/projects
             git commit -m "chore: nightly stats update"
             git push
           fi

@@ -2,6 +2,8 @@
 title: hxd
 date: 2026-11-25
 description: A hexdump tool in Go, with offsets and length limits.
+repo: https://github.com/KalebHawkins/hxd
+lastmod: 2026-11-25T19:07:34Z
 tags: [go, tools]
 ---
 
