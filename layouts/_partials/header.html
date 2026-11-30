@@ -1,5 +1,5 @@
 <header class="site-header">
-<a class="brand" href="{{ "/" | relURL }}"><span class="brand-name">{{ site.Title }}</span></a>
+<a class="brand" href="{{ site.Home.RelPermalink }}"><span class="brand-name">{{ site.Title }}</span></a>
 <nav class="site-nav" aria-label="Main">
 {{- range site.Menus.main }}
 {{- $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
