@@ -1,23 +1,18 @@
 {{ define "main" }}
-{{ partial "prompt.html" "cat journey.log" }}
-<h1 class="page-title">{{ .Title }}</h1>
+{{ partial "breadcrumbs.html" . }}
+<article class="article">
+<header class="page-head"><h1 class="page-title">{{ .Title }}</h1></header>
 {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-
+<section class="panel"><h2 class="panel-title">Activity by source</h2>{{ partial "activity.html" . }}</section>
 <section class="panel">
-<h2 class="panel-title">[ activity · by source ]</h2>
-{{ partial "activity.html" . }}
-</section>
-
-<section class="panel">
-<h2 class="panel-title">[ journey.log · newest first ]</h2>
-<div class="scroll">
-{{ $byYear := slice }}
-{{ $lastYear := "" }}
+<h2 class="panel-title">Newest first</h2>
+{{ $lastYear := "" }}{{ $open := false }}
 {{ range sort hugo.Data.timeline "date" "desc" }}
 {{ $y := substr .date 0 4 }}
-{{ if ne $y $lastYear }}<h3 class="year">{{ $y }}</h3>{{ $lastYear = $y }}{{ end }}
+{{ if ne $y $lastYear }}{{ if $open }}</ol>{{ end }}<h3 class="year">{{ $y }}</h3><ol class="logs">{{ $lastYear = $y }}{{ $open = true }}{{ end }}
 {{ partial "log-line.html" . }}
 {{ end }}
-</div>
+{{ if $open }}</ol>{{ end }}
 </section>
+</article>
 {{ end }}

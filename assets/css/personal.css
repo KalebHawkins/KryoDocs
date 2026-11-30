@@ -1,0 +1,68 @@
+/* Components that only the personal site has. Colours come from theme.css. */
+:root {
+  --blue: #79c0ff; --amber: #e3b341; --purple: #d2a8ff; --coral: #ff9b85;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+.accent { color: var(--accent); }
+.blue { color: var(--blue); }
+.amber { color: var(--amber); }
+.purple { color: var(--purple); }
+.coral { color: var(--coral); }
+.handle { color: var(--muted); font-family: var(--mono); font-size: .85rem; }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+
+.progress { display: block; height: 6px; margin: 10px 0 0; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.progress > span { display: block; height: 100%; background: var(--ok); }
+
+/* Status badges for data/projects.yaml (done | next | planned) and HTB difficulty */
+.card.status-done { border-left-color: var(--ok); }
+.card.status-next { border-left-color: var(--warn); }
+.badge-done { background: var(--ok); }
+.badge-next { background: var(--warn); }
+.badge-planned { background: var(--surface-2); color: var(--muted); }
+.badge-diff-easy { background: var(--ok); }
+.badge-diff-medium { background: var(--warn); }
+.badge-diff-hard, .badge-diff-insane { background: var(--bad); }
+
+/* Journey log */
+.logs { list-style: none; margin: 0; padding: 0; }
+.log { display: grid; grid-template-columns: 96px 76px 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.log:last-child { border-bottom: 0; }
+.log-date, .log-src { font-family: var(--mono); font-size: .8rem; padding-top: 2px; }
+.log-date { color: var(--muted); }
+.year { margin: 20px 0 4px; font-weight: 400; font-size: 1.3rem; }
+.year:first-of-type { margin-top: 0; }
+
+.sub { margin: 18px 0 6px; font-weight: 400; font-size: 1.05rem; }
+.pushes, .books { list-style: none; margin: 0; padding: 0; }
+.pushes li { display: flex; gap: 14px; padding: 4px 0; }
+.pushes .muted { font-family: var(--mono); font-size: .8rem; padding-top: 2px; }
+.books { margin-top: 12px; }
+.books li { display: flex; align-items: baseline; gap: 12px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.books li:last-child { border-bottom: 0; }
+.books .badge { min-width: 72px; text-align: center; }
+
+.shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 32px; }
+.shelf-topic { margin: 0 0 6px; font-weight: 400; font-size: 1.2rem; }
+.shelf ul { margin: 0; padding-left: 18px; }
+
+/* Activity grid */
+.scroll { overflow-x: auto; }
+.activity { border-collapse: separate; border-spacing: 3px; white-space: nowrap; font-family: var(--mono); font-size: .8rem; }
+.activity th { color: var(--muted); font-weight: 400; width: 38px; }
+.activity .label { text-align: left; padding-right: 12px; width: auto; }
+.activity .total { text-align: right; padding-left: 12px; width: auto; }
+.activity .cell { text-align: center; border-radius: 2px; }
+.activity .empty { color: var(--line); }
+.activity .l1 { background: rgb(var(--c) / 0.2); color: var(--fg); }
+.activity .l2 { background: rgb(var(--c) / 0.4); color: var(--fg); }
+.activity .l3 { background: rgb(var(--c) / 0.7); color: var(--bg); }
+.activity .l4 { background: rgb(var(--c) / 0.95); color: var(--bg); }
+.note { margin: 10px 0 0; color: var(--muted); font-size: .8rem; }
+
+.toc ul { margin: 0; padding-left: 18px; }
+.cast { margin: 1rem 0; }
+
+@media (max-width: 600px) { .log { grid-template-columns: 1fr; gap: 0; } }
+
+.tree a.tree-more { color: var(--accent); font-size: .85rem; margin-top: 2px; }

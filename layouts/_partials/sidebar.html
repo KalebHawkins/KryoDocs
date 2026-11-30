@@ -1,0 +1,21 @@
+{{- /* One block per menu section that has pages, newest first, capped at $max, plus a link to the full list. */ -}}
+{{- $current := . }}
+{{- $max := site.Params.sidebarMax | default 6 }}
+{{- range site.Menus.main }}
+{{- with .Page }}
+{{- if eq .Kind "section" }}
+{{- $all := cond (eq .Section "projects") .RegularPagesRecursive.ByLastmod.Reverse .RegularPagesRecursive.ByDate.Reverse }}
+{{- $shown := first $max $all }}
+{{- if and (in $all $current) (not (in $shown $current)) }}{{ $shown = $shown | append $current }}{{ end }}
+<div class="tree">
+<a class="tree-head{{ if eq . $current }} active{{ end }}" href="{{ .RelPermalink }}">{{ .Title }}</a>
+{{- with $shown }}
+<ul>
+{{- range . }}<li><a href="{{ .RelPermalink }}"{{ if eq . $current }} class="active"{{ end }}>{{ .LinkTitle }}</a></li>{{ end }}
+{{- if gt (len $all) $max }}<li><a class="tree-more" href="{{ $.RelPermalink }}">All {{ len $all }} →</a></li>{{ end }}
+</ul>
+{{- end }}
+</div>
+{{- end }}
+{{- end }}
+{{- end }}

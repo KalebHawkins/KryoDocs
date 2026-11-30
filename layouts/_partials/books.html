@@ -1,0 +1,5 @@
+{{- $books := hugo.Data.books }}
+<ul class="books">
+{{- range where $books "status" "reading" }}<li><span class="badge badge-next">Reading</span><span>{{ .title }} <span class="muted">· {{ .author }}</span></span></li>{{ end }}
+{{- range where $books "status" "shelf" }}<li><span class="badge badge-planned">Shelf</span><span>{{ .title }} <span class="muted">· {{ .author }}</span></span></li>{{ end }}
+</ul>

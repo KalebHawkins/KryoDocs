@@ -1,0 +1,10 @@
+<header class="site-header">
+<a class="brand" href="{{ "/" | relURL }}"><span class="brand-name">{{ site.Title }}</span></a>
+<nav class="site-nav" aria-label="Main">
+{{- range site.Menus.main }}
+{{- $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+<a href="{{ .URL }}"{{ if $active }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a>
+{{- end }}
+</nav>
+<span class="handle">{{ site.Params.handle }}</span>
+</header>

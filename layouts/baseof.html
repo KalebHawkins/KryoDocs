@@ -7,20 +7,24 @@
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.tagline }}{{ end }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-{{ with resources.Get "css/main.css" | minify | fingerprint }}
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+{{- $css := slice (resources.Get "css/base.css") (resources.Get "css/theme.css") (resources.Get "css/personal.css") }}
+{{- with $css | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
-{{ end }}
+{{- end }}
 {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
 </head>
-<body>
-{{ partial "nav.html" . }}
-<main class="wrap">
+<body class="kind-{{ .Kind }}{{ with .Section }} section-{{ . }}{{ end }}">
+{{ partial "header.html" . }}
+<div class="layout">
+<aside class="sidebar" aria-label="Site contents">{{ partial "sidebar.html" . }}</aside>
+<main class="main">
 {{ block "main" . }}{{ end }}
 </main>
-<footer class="wrap footer">
-<span>updated {{ hugo.Data.stats.updated }}</span>
-<span><a href="{{ site.Params.github }}">github</a> · <a href="{{ site.Params.resume }}">resume</a> · <a href="{{ "index.xml" | relURL }}">rss</a></span>
+</div>
+<footer class="site-footer">
+<span>Updated {{ hugo.Data.stats.updated }}</span>
+<span><a href="{{ site.Params.github }}">GitHub</a> · <a href="{{ site.Params.resume }}">Resume</a> · <a href="{{ "index.xml" | relURL }}">RSS</a></span>
 </footer>
 </body>
 </html>

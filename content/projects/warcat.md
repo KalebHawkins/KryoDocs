@@ -2,6 +2,8 @@
 title: warcat
 date: 2026-11-26
 description: Automates the HackTheBox Jerry box in Go.
+repo: https://github.com/KalebHawkins/warcat
+lastmod: 2026-11-26T23:11:02Z
 tags: [go, tools, htb]
 ---
 
