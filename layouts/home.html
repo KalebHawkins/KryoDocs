@@ -142,7 +142,7 @@
 <div class="line"><b>{{ len $books }} books</b> · {{ len (where $books "status" "read") }} read · {{ len (where $books "status" "reading") }} reading · {{ len (where $books "status" "shelf") }} on the shelf</div>
 <div class="spines">
 {{- $cols := slice "" "c-blue" "c-amber" "c-red" }}
-{{- range $i, $b := $books }}
+{{- range $i, $b := first 16 $books }}
 <div class="spine {{ index $cols (mod $i 4) }}"><div class="bt">{{ $b.title }}</div><div class="ba">{{ $b.author }}</div></div>
 {{- end }}
 </div>
