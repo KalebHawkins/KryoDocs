@@ -14,8 +14,13 @@
 
 /* ---------- card grids (write-ups, projects) ---------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .9rem; }
-.card { border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); padding: .9rem; display: flex; flex-direction: column; gap: .5rem; }
+.card { position: relative; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); padding: .9rem; display: flex; flex-direction: column; gap: .5rem; }
 .card:hover { border-color: var(--faint); }
+/* Stretched link: the whole card is clickable via its title/name link. */
+.card .stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.card .stretch:hover { text-decoration: none; }
+.card:hover .stretch { color: var(--accent); }
+.card .tags, .card .badge, .card .cdate { position: relative; z-index: 2; }
 .card .top { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
 .card h4 { font-size: 1rem; }
 .card h4 a { color: var(--fg); }
@@ -78,8 +83,8 @@
 .spine.c-blue::before { background: var(--blue); }
 .spine.c-amber::before { background: var(--amber); }
 .spine.c-red::before { background: var(--red); }
-.spine .bt { font-family: var(--head); font-size: .76rem; font-weight: 600; color: var(--fg); line-height: 1.2; }
-.spine .ba { font-family: var(--mono); font-size: .62rem; color: var(--muted); margin-top: .3rem; }
+.spine .bt { font-family: var(--head); font-size: .76rem; font-weight: 600; color: var(--fg); line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.spine .ba { font-family: var(--mono); font-size: .62rem; color: var(--muted); margin-top: .3rem; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 /* grouped bookshelf on the full Books page */
 .shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem 2rem; }
 .shelf-topic { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 .5rem; }

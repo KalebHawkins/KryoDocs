@@ -21,6 +21,7 @@
 <div class="lbl">On this page</div>
 <ol>
 <li><a href="#stats"><span class="node">■</span><span class="pname">Stats</span></a></li>
+<li><a href="#activity"><span class="node">▥</span><span class="pname">Activity</span></a></li>
 <li><a href="#writeups"><span class="node">▸</span><span class="pname">Write-ups</span></a></li>
 <li><a href="#projects"><span class="node">◆</span><span class="pname">Projects</span></a></li>
 <li><a href="#journey"><span class="node">△</span><span class="pname">Journey</span></a></li>
@@ -50,6 +51,11 @@
 </div>
 </section>
 
+<section class="panel" id="activity">
+<div class="ph"><span class="t"><b>Activity</b> · by source</span></div>
+<div class="body">{{ partial "activity.html" . }}</div>
+</section>
+
 <section class="panel" id="writeups">
 <div class="ph"><span class="t"><b>Write-ups</b> · recent</span><a class="more" href="{{ "writeups/" | relURL }}">all →</a></div>
 <div class="body">
@@ -58,7 +64,7 @@
 {{- range . }}
 <div class="card">
 <div class="top">{{ with .Params.os }}<span class="chip {{ cond (eq . "windows") "win" "lin" }}">{{ . }}</span>{{ end }}{{ with .Params.difficulty }}<span class="chip diff-{{ . }}">{{ . }}</span>{{ end }}</div>
-<h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+<h4><a class="stretch" href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
 <div class="desc">{{ .Description }}</div>
 </div>
 {{- end }}
@@ -75,7 +81,7 @@
 {{- range hugo.Data.projects }}{{ $t := 0 }}{{ with .page }}{{ with site.GetPage . }}{{ $t = .Lastmod.Unix }}{{ end }}{{ end }}{{ $items = $items | append (dict "t" $t "p" .) }}{{ end }}
 {{- range sort $items "t" "desc" }}{{ with .p }}
 <div class="card">
-<div class="top"><span class="name">{{ with .page }}<a href="{{ . | relURL }}">{{ end }}{{ .name }}{{ with .page }}</a>{{ end }}</span><span class="badge {{ .status }}">{{ .status }}</span></div>
+<div class="top"><span class="name">{{ with .page }}<a class="stretch" href="{{ . | relURL }}">{{ end }}{{ .name }}{{ with .page }}</a>{{ end }}</span><span class="badge {{ .status }}">{{ .status }}</span></div>
 <div class="desc">{{ .summary }}</div>
 </div>
 {{- end }}{{ end }}
@@ -135,9 +141,9 @@
 <div class="body books">
 <div class="line"><b>{{ len $books }} books</b> · {{ len (where $books "status" "read") }} read · {{ len (where $books "status" "reading") }} reading · {{ len (where $books "status" "shelf") }} on the shelf</div>
 <div class="spines">
-{{- $cols := slice "" "c-blue" "c-amber" }}
-{{- range $i, $b := first 3 $books }}
-<div class="spine {{ index $cols (mod $i 3) }}"><div class="bt">{{ $b.title }}</div><div class="ba">{{ $b.author }}</div></div>
+{{- $cols := slice "" "c-blue" "c-amber" "c-red" }}
+{{- range $i, $b := $books }}
+<div class="spine {{ index $cols (mod $i 4) }}"><div class="bt">{{ $b.title }}</div><div class="ba">{{ $b.author }}</div></div>
 {{- end }}
 </div>
 </div>
