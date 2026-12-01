@@ -114,6 +114,21 @@
 
 .cast { margin: 1.2rem 0; }
 
+/* ---------- activity grid (journey) ---------- */
+.scroll { overflow-x: auto; }
+.activity { border-collapse: separate; border-spacing: 4px; white-space: nowrap; font-family: var(--mono); font-size: .72rem; }
+.activity th { color: var(--faint); font-weight: 400; font-size: .62rem; text-transform: uppercase; letter-spacing: .06em; padding-bottom: .25rem; }
+.activity th.total { text-align: right; }
+.activity .label { text-align: left; color: var(--muted); padding-right: 1rem; white-space: nowrap; }
+.activity .total { text-align: right; color: var(--muted); padding-left: .8rem; font-variant-numeric: tabular-nums; }
+.activity .cell { width: 26px; height: 24px; text-align: center; border-radius: 4px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.activity .empty { color: var(--line); }
+.activity .l1 { background: rgb(var(--c) / .18); color: var(--fg); }
+.activity .l2 { background: rgb(var(--c) / .38); color: var(--fg); }
+.activity .l3 { background: rgb(var(--c) / .62); color: var(--bg); }
+.activity .l4 { background: rgb(var(--c) / .92); color: var(--bg); }
+.note { margin: .8rem 0 0; color: var(--faint); font-family: var(--mono); font-size: .68rem; }
+
 /* ---------- section list pages ---------- */
 .one { color: var(--muted); max-width: 70ch; }
 .one p { margin: .4rem 0; }

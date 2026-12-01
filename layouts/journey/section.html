@@ -3,6 +3,10 @@
 <div class="wrap fm"><h1>{{ .Title }}</h1>{{ with .Content }}<div class="one prose">{{ . }}</div>{{ end }}</div>
 <div class="wrap list">
 <section class="panel">
+<div class="ph"><span class="t"><b>Activity</b> · by source</span></div>
+<div class="body">{{ partial "activity.html" . }}</div>
+</section>
+<section class="panel">
 <div class="ph"><span class="t"><b>Journey</b> · newest first</span></div>
 <div class="body">
 {{- $lastYear := "" }}
