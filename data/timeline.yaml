@@ -218,3 +218,6 @@
 - date: "2026-11-29"
   source: labs
   text: "Machine: Netmon"
+- date: "2026-11-30"
+  source: labs
+  text: "Machine: Bashed"

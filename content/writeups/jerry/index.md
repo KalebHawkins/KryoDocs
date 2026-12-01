@@ -41,7 +41,7 @@ Server: Apache-Coyote/1.1
 
 The index page is the default Tomcat 7.0.88 welcome screen, with links to the manager app at `/manager/html`.
 
-## Manager login
+## Foothold
 
 The manager prompts for HTTP basic auth. Tomcat ships with a set of well-known default accounts that often survive into production, and `tomcat:s3cret` is one of the most common. It works here and lands on the Web Application Manager.
 
@@ -49,7 +49,7 @@ The manager prompts for HTTP basic auth. Tomcat ships with a set of well-known d
 
 The page has a "Deploy" section that takes a WAR file and runs it. That's the way in: a WAR can contain a JSP, and a JSP runs code on the server.
 
-## Reverse-shell WAR
+## Privledge Escalation
 
 msfvenom builds a JSP reverse shell packaged as a WAR:
 

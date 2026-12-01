@@ -36,7 +36,7 @@ PORT      STATE SERVICE
 
 Two of these carry the box: FTP on 21 and the web server on 80.
 
-## User flag over FTP
+## FTP Enumeration
 
 The FTP server allows anonymous login and roots the session at `C:\`, so the whole drive is browsable. The user flag sits on the public desktop:
 
@@ -56,7 +56,7 @@ cat user.txt
 
 That's the user flag with no exploit, just an open FTP share reading a file off the desktop.
 
-## PRTG on port 80
+## Port 80 / PRTG Enumeration
 
 Port 80 serves PRTG Network Monitor, freeware edition, version 18.1.37.13946.
 
@@ -87,7 +87,7 @@ The backup is dated 2018. The live configuration files sitting next to it are da
 
 ![PRTG dashboard, logged in as the system administrator](dashboard.png)
 
-## Root via CVE-2018-9276
+## Root
 
 PRTG before 18.2.39 lets an authenticated administrator run operating-system commands through a notification setting (CVE-2018-9276). PRTG runs as SYSTEM, so the commands do too. Metasploit's module logs in with the password and handles the rest:
 
