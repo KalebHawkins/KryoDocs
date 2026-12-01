@@ -8,8 +8,8 @@ htb:
     rank: Professional
     machines: 14
     sherlocks: 1
-    challenges: 4
-    challenge_breakdown: gamepwn 3 · rev 1
+    challenges: 5
+    challenge_breakdown: gamepwn 3 · rev 1 · web 1
     academy_modules: 38
     academy_paths: 3
 github:
