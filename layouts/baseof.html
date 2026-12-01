@@ -7,7 +7,7 @@
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.tagline }}{{ end }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 {{- $css := slice (resources.Get "css/base.css") (resources.Get "css/theme.css") (resources.Get "css/personal.css") }}
 {{- with $css | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
@@ -15,16 +15,40 @@
 {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
 </head>
 <body class="kind-{{ .Kind }}{{ with .Section }} section-{{ . }}{{ end }}">
-{{ partial "header.html" . }}
-<div class="layout">
-<aside class="sidebar" aria-label="Site contents">{{ partial "sidebar.html" . }}</aside>
-<main class="main">
+{{ partial "topbar.html" . }}
 {{ block "main" . }}{{ end }}
-</main>
-</div>
-<footer class="site-footer">
+<footer class="site-footer"><div class="wrap inner">
 <span>Updated {{ hugo.Data.stats.updated }}</span>
 <span><a href="{{ site.Params.github }}">GitHub</a> · <a href="{{ site.Params.resume }}">Resume</a> · <a href="{{ "index.xml" | relURL }}">RSS</a></span>
-</footer>
+</div></footer>
+<script>
+/* Rail scroll-sync: highlight the rail link whose target section is in view. */
+(function () {
+  var rail = document.querySelector('.rail');
+  if (!rail) return;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var links = Array.prototype.slice.call(rail.querySelectorAll('a[href^="#"]'));
+  var targets = [], map = {};
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+    a.addEventListener('click', function (e) {
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }
+    });
+  });
+  if (links[0]) links[0].classList.add('active');
+  if (!('IntersectionObserver' in window)) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        links.forEach(function (a) { a.classList.remove('active'); });
+        var a = map[en.target.id]; if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  targets.forEach(function (t) { obs.observe(t); });
+})();
+</script>
 </body>
 </html>

@@ -7,6 +7,10 @@ os: linux
 difficulty: easy
 retired: true
 tags: [linux, samba, smb, ftp, cve-2007-2447, metasploit]
+map:
+  - { node: "attacker", detail: "10.10.15.124", as: attacker }
+  - { node: ":139 · Samba 3.0.20", detail: "username map script injection", as: root, via: "CVE-2007-2447" }
+mapcaption: "One hop — the Samba bug runs as root, so there's no user-then-root climb."
 ---
 
 Lame is an old Linux box. The way in is a 2007 Samba command injection bug that runs as root, so user and root fall at the same time. Two of the open services look promising and lead nowhere, which is most of what this box teaches.

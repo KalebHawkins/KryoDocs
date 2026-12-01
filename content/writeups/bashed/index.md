@@ -7,13 +7,17 @@ os: linux
 difficulty: easy
 retired: true
 tags: [linux, web-shell, phpbash, sudo, cron, privilege-escalation]
+map:
+  - { node: "attacker", detail: "10.10.15.124", as: attacker }
+  - { node: ":80 · Apache", detail: "/dev/phpbash.php → www-data", as: foothold, via: "GET /dev/" }
+  - { node: "scriptmanager", detail: "owns /scripts/test.py", as: user, via: "sudo -u · NOPASSWD" }
+  - { node: "root", detail: "cron runs test.py every minute", as: root, via: "cron" }
+mapcaption: "The pivot is vertical — scriptmanager owns a file that root executes on a schedule."
 ---
 
 Bashed is a Linux box that leaves a web shell sitting in a public directory. The author built phpbash on this exact server and left a copy at `/dev/phpbash.php`, which runs commands as `www-data` with no authentication. That is the user flag. Root comes from a cron job: a root-owned task runs any script dropped into a directory that a sudo-reachable account can write to.
 
 Flags are redacted. HTB doesn't allow posting them.
-
-{{< cast >}}
 
 ## Recon
 

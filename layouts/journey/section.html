@@ -1,18 +1,18 @@
 {{ define "main" }}
-{{ partial "breadcrumbs.html" . }}
-<article class="article">
-<header class="page-head"><h1 class="page-title">{{ .Title }}</h1></header>
-{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-<section class="panel"><h2 class="panel-title">Activity by source</h2>{{ partial "activity.html" . }}</section>
+<div class="wrap">{{ partial "breadcrumbs.html" . }}</div>
+<div class="wrap fm"><h1>{{ .Title }}</h1>{{ with .Content }}<div class="one prose">{{ . }}</div>{{ end }}</div>
+<div class="wrap list">
 <section class="panel">
-<h2 class="panel-title">Newest first</h2>
-{{ $lastYear := "" }}{{ $open := false }}
-{{ range sort hugo.Data.timeline "date" "desc" }}
-{{ $y := substr .date 0 4 }}
-{{ if ne $y $lastYear }}{{ if $open }}</ol>{{ end }}<h3 class="year">{{ $y }}</h3><ol class="logs">{{ $lastYear = $y }}{{ $open = true }}{{ end }}
-{{ partial "log-line.html" . }}
-{{ end }}
-{{ if $open }}</ol>{{ end }}
+<div class="ph"><span class="t"><b>Journey</b> · newest first</span></div>
+<div class="body">
+{{- $lastYear := "" }}
+{{- range sort hugo.Data.timeline "date" "desc" }}
+{{- $y := substr .date 0 4 }}
+{{- if ne $y $lastYear }}{{ if $lastYear }}</div>{{ end }}<div class="year-head">{{ $y }}</div><div class="tlist">{{ $lastYear = $y }}{{ end }}
+<div class="row"><span class="date">{{ .date }}</span><span class="src {{ .source }}">{{ .source }}</span><span class="what">{{ .text }}</span></div>
+{{- end }}
+{{- if $lastYear }}</div>{{ end }}
+</div>
 </section>
-</article>
+</div>
 {{ end }}

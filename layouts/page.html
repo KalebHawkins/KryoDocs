@@ -1,27 +1,68 @@
 {{ define "main" }}
-{{ if and (eq .Section "writeups") (not .Params.retired) }}
+{{- if and (eq .Section "writeups") (not .Params.retired) }}
   {{ errorf "%s: write-ups must set retired: true (HTB only allows write-ups for retired content)" .File.Path }}
-{{ end }}
-{{ partial "breadcrumbs.html" . }}
-<article class="article">
-<header class="page-head">
-<h1 class="page-title">{{ .Title }}</h1>
-{{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
-</header>
-<section class="project-meta panel">
-<h2 class="panel-title">{{ with .Params.kind }}{{ . }}{{ else }}{{ .Section | strings.TrimSuffix "s" }}{{ end }}</h2>
-<dl class="meta">
-<div><dt>Written</dt><dd>{{ .Date.Format "2006-01-02" }}</dd></div>
-{{- if .Params.repo }}<div><dt>Last push</dt><dd>{{ .Lastmod.Format "2006-01-02" }}</dd></div>{{ end }}
-{{- with .Params.os }}<div><dt>OS</dt><dd>{{ . }}</dd></div>{{ end }}
-{{- with .Params.difficulty }}<div><dt>Difficulty</dt><dd><span class="badge badge-diff-{{ . }}">{{ . }}</span></dd></div>{{ end }}
-{{- with .Params.repo }}<div><dt>Links</dt><dd><a href="{{ . }}">Repository</a></dd></div>{{ end }}
-{{- with .GetTerms "tags" }}<div><dt>Tags</dt><dd class="tags">{{ range . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</dd></div>{{ end }}
-</dl>
-</section>
-{{ if and (gt .WordCount 400) .TableOfContents }}
-<nav class="toc panel" aria-label="On this page"><h2 class="panel-title">On this page</h2>{{ .TableOfContents }}</nav>
-{{ end }}
-<div class="prose">{{ .Content }}</div>
-</article>
+{{- end }}
+{{- $isWriteup := eq .Section "writeups" }}
+{{- /* Flatten to the top real headings: Hugo wraps H2s under an empty root when a doc has no H1. */ -}}
+{{- $headings := slice }}
+{{- range .Fragments.Headings }}{{ if .ID }}{{ $headings = $headings | append . }}{{ else }}{{ range .Headings }}{{ $headings = $headings | append . }}{{ end }}{{ end }}{{ end }}
+{{- $cast := .Resources.GetMatch "*.cast" }}
+
+<div class="wrap">{{ partial "breadcrumbs.html" . }}</div>
+
+<div class="wrap fm">
+<div class="meta-row">
+{{- if $isWriteup }}
+{{- with .Params.os }}<span class="chip {{ cond (eq . "windows") "win" "lin" }}">{{ . }}</span>{{ end }}
+{{- with .Params.difficulty }}<span class="chip diff-{{ . }}">{{ . }}</span>{{ end }}
+{{- if .Params.retired }}<span class="chip">retired</span>{{ end }}
+<span class="chip">HTB</span>
+{{- else }}
+{{- with .Params.kind }}<span class="chip">{{ . }}</span>{{ end }}
+{{- with .Params.repo }}<span class="chip">Go</span>{{ end }}
+{{- end }}
+</div>
+<h1>{{ .Title }}</h1>
+{{- with .Description }}<p class="one">{{ . }}</p>{{ end }}
+{{- with .GetTerms "tags" }}<div class="tags">{{ range . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
+{{- with .Params.repo }}<div class="tags" style="margin-top:.6rem"><a class="btn" href="{{ . }}">Repository ↗</a></div>{{ end }}
+</div>
+
+<div class="wrap layout{{ if not $headings }} norail{{ end }}">
+{{- with $headings }}
+<nav class="rail" aria-label="Sections">
+<div class="lbl">{{ if $isWriteup }}Walkthrough{{ else }}Contents{{ end }}</div>
+<ol>
+{{- range $i, $h := . }}
+<li{{ if eq (lower $h.Title) "root" }} class="root"{{ end }}><a href="#{{ $h.ID }}"><span class="node">{{ add $i 1 }}</span><span class="pname">{{ $h.Title }}</span></a></li>
+{{- end }}
+</ol>
+</nav>
+{{- end }}
+
+<div class="content">
+{{- if $isWriteup }}
+{{- if or $cast .Params.map }}
+<div class="overview{{ with .Params.map }} has-map{{ end }}">
+{{- with $cast }}
+<div class="panel replay">
+<div class="ph"><span class="t"><b>Session cast</b> · {{ .Name }}</span></div>
+<div class="cast" id="cast-main"></div>
+</div>
+<link rel="stylesheet" href="{{ "asciinema/asciinema-player.css" | relURL }}">
+<script src="{{ "asciinema/asciinema-player.min.js" | relURL }}"></script>
+<script>
+AsciinemaPlayer.create({{ .RelPermalink }}, document.getElementById('cast-main'), {
+  poster: "npt:0:03", idleTimeLimit: 2, fit: "width",
+  terminalFontFamily: "'JetBrains Mono', ui-monospace, monospace"
+});
+</script>
+{{- end }}
+{{- partial "map.html" . }}
+</div>
+{{- end }}
+{{- end }}
+<article class="article"><div class="prose">{{ .Content }}</div></article>
+</div>
+</div>
 {{ end }}

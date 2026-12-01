@@ -2,90 +2,147 @@
 {{- $s := hugo.Data.stats }}
 {{- $certs := hugo.Data.certs }}
 {{- $books := hugo.Data.books }}
-{{- $writeups := where site.RegularPages "Section" "writeups" }}
-<section class="hero">
-<div class="hero-text">
-<p class="eyebrow">{{ site.Params.handle }}</p>
-<h1 class="hero-title">{{ site.Title }}</h1>
-<p class="lead">{{ site.Params.tagline }}</p>
-</div>
-<div class="hero-actions">
-<a class="btn btn-primary" href="{{ "writeups/" | relURL }}">Write-ups</a>
-<a class="btn" href="{{ site.Params.github }}">GitHub</a>
+{{- $writeups := first 4 (sort (where site.RegularPages "Section" "writeups") "Date" "desc") }}
+{{- $pct := 0 }}{{ with $s.htb.xp_next }}{{ if gt . 0 }}{{ $pct = math.Round (div (mul $s.htb.xp 100.0) .) }}{{ end }}{{ end }}
+
+<div class="wrap hero">
+<div class="eye">{{ site.Params.handle }}</div>
+<h1>{{ site.Title }}</h1>
+<p class="tag">{{ site.Params.tagline }}</p>
+<div class="cta">
+<a class="btn pri" href="{{ "writeups/" | relURL }}">Write-ups</a>
+<a class="btn" href="{{ site.Params.github }}">GitHub ↗</a>
 <a class="btn" href="{{ site.Params.resume }}">Resume</a>
 </div>
+</div>
+
+<div class="wrap layout">
+<nav class="rail" aria-label="Sections">
+<div class="lbl">On this page</div>
+<ol>
+<li><a href="#stats"><span class="node">■</span><span class="pname">Stats</span></a></li>
+<li><a href="#writeups"><span class="node">▸</span><span class="pname">Write-ups</span></a></li>
+<li><a href="#projects"><span class="node">◆</span><span class="pname">Projects</span></a></li>
+<li><a href="#journey"><span class="node">△</span><span class="pname">Journey</span></a></li>
+<li><a href="#certs"><span class="node">⚑</span><span class="pname">Certs</span></a></li>
+<li><a href="#career"><span class="node">▦</span><span class="pname">Career</span></a></li>
+<li><a href="#github"><span class="node">○</span><span class="pname">GitHub</span></a></li>
+<li><a href="#books"><span class="node">▱</span><span class="pname">Books</span></a></li>
+</ol>
+</nav>
+
+<div class="content">
+
+<section class="panel" id="stats">
+<div class="ph"><span class="t"><b>Stats</b> · at a glance</span></div>
+<div class="stats">
+<div class="stat">
+<div class="lab">HTB rank</div>
+<div class="big"><a href="{{ $s.htb.profile }}">Lvl {{ $s.htb.level }}</a></div>
+<div class="sub">{{ $s.htb.xp }} / {{ $s.htb.xp_next }} xp · <span class="pct">{{ $pct }}%</span> to next</div>
+<div class="meter" role="img" aria-label="{{ $pct }} percent to next HTB level"><i style="width:{{ $pct }}%"></i></div>
+<div class="sub" style="margin-top:.45rem;color:var(--accent)">{{ $s.htb.rank }}</div>
+</div>
+<div class="stat"><div class="lab">Machines</div><div class="big">{{ $s.htb.machines }}</div><div class="sub">+ {{ $s.htb.sherlocks }} sherlock</div></div>
+<div class="stat"><div class="lab">Challenges</div><div class="big">{{ $s.htb.challenges }}</div><div class="sub">{{ $s.htb.challenge_breakdown }}</div></div>
+<div class="stat"><div class="lab">Academy</div><div class="big">{{ $s.htb.academy_modules }} <small>modules</small></div><div class="sub">{{ $s.htb.academy_paths }} paths</div></div>
+<div class="stat"><div class="lab">Certs</div><div class="big">{{ len $certs }}</div><div class="sub">{{ len (where $certs "status" "active") }} active · {{ len (where $certs "status" "expired") }} expired{{ with where $certs "status" "undated" }} · {{ len . }} undated{{ end }}</div></div>
+</div>
 </section>
 
-<section class="kpis" aria-label="Stats">
-<div class="kpi panel"><h2 class="panel-title">HTB</h2><p class="kpi-value"><a href="{{ $s.htb.profile }}">Lvl {{ $s.htb.level }}</a></p>{{ partial "bar.html" (dict "value" $s.htb.xp "max" $s.htb.xp_next) }}<p class="kpi-note">{{ $s.htb.xp }} / {{ $s.htb.xp_next }} xp · {{ $s.htb.rank }}</p></div>
-<div class="kpi panel"><h2 class="panel-title">Machines</h2><p class="kpi-value">{{ $s.htb.machines }}</p><p class="kpi-note">+ {{ $s.htb.sherlocks }} sherlock</p></div>
-<div class="kpi panel"><h2 class="panel-title">Challenges</h2><p class="kpi-value">{{ $s.htb.challenges }}</p><p class="kpi-note">{{ $s.htb.challenge_breakdown }}</p></div>
-<div class="kpi panel"><h2 class="panel-title">Academy</h2><p class="kpi-value">{{ $s.htb.academy_modules }}</p><p class="kpi-note">modules · {{ $s.htb.academy_paths }} paths</p></div>
-<div class="kpi panel"><h2 class="panel-title">Certs</h2><p class="kpi-value">{{ len $certs }}</p><p class="kpi-note">{{ len (where $certs "status" "active") }} active · {{ len (where $certs "status" "expired") }} expired{{ with where $certs "status" "undated" }} · {{ len . }} undated{{ end }}</p></div>
-</section>
-
-<section class="block">
-<div class="block-head"><h2>Recent write-ups</h2><a class="more" href="{{ "writeups/" | relURL }}">All write-ups →</a></div>
+<section class="panel" id="writeups">
+<div class="ph"><span class="t"><b>Write-ups</b> · recent</span><a class="more" href="{{ "writeups/" | relURL }}">all →</a></div>
+<div class="body">
 {{- with $writeups }}
-<div class="cards">{{ range first 4 . }}{{ partial "entry-card.html" . }}{{ end }}</div>
-{{- else }}
-<p class="muted">Write-ups for retired machines and challenges land here.</p>
+<div class="grid">
+{{- range . }}
+<div class="card">
+<div class="top">{{ with .Params.os }}<span class="chip {{ cond (eq . "windows") "win" "lin" }}">{{ . }}</span>{{ end }}{{ with .Params.difficulty }}<span class="chip diff-{{ . }}">{{ . }}</span>{{ end }}</div>
+<h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+<div class="desc">{{ .Description }}</div>
+</div>
 {{- end }}
+</div>
+{{- else }}<p class="muted">Write-ups for retired machines and challenges land here.</p>{{ end }}
+</div>
 </section>
 
-<section class="block">
-<div class="block-head"><h2>Projects</h2><a class="more" href="{{ "projects/" | relURL }}">All projects →</a></div>
-<div class="cards">
+<section class="panel" id="projects">
+<div class="ph"><span class="t"><b>Projects</b></span><a class="more" href="{{ "projects/" | relURL }}">all →</a></div>
+<div class="body">
+<div class="grid">
 {{- $items := slice }}
 {{- range hugo.Data.projects }}{{ $t := 0 }}{{ with .page }}{{ with site.GetPage . }}{{ $t = .Lastmod.Unix }}{{ end }}{{ end }}{{ $items = $items | append (dict "t" $t "p" .) }}{{ end }}
 {{- range sort $items "t" "desc" }}{{ with .p }}
-<article class="card status-{{ .status }}">
-<header class="card-head"><h3 class="card-title">{{ with .page }}<a href="{{ . | relURL }}">{{ end }}{{ .name }}{{ with .page }}</a>{{ end }}</h3><span class="badge badge-{{ .status }}">{{ .status }}</span></header>
-<p class="card-summary">{{ .summary }}</p>
-</article>
+<div class="card">
+<div class="top"><span class="name">{{ with .page }}<a href="{{ . | relURL }}">{{ end }}{{ .name }}{{ with .page }}</a>{{ end }}</span><span class="badge {{ .status }}">{{ .status }}</span></div>
+<div class="desc">{{ .summary }}</div>
+</div>
 {{- end }}{{ end }}
 </div>
-</section>
-
-<div class="split">
-<section class="panel">
-<h2 class="panel-title">Journey</h2>
-<ol class="logs">{{ range first 8 (sort hugo.Data.timeline "date" "desc") }}{{ partial "log-line.html" . }}{{ end }}</ol>
-<a class="more" href="{{ "journey/" | relURL }}">Full journey →</a>
-</section>
-<section class="panel certs">
-<h2 class="panel-title">Certifications</h2>
-<ul>{{ range $certs }}<li class="cert cert-{{ .status }}"><span class="cert-name">{{ .name }}</span><span class="cert-date">{{ with .date }}{{ substr . 0 4 }}{{ else }}-{{ end }}</span></li>{{ end }}</ul>
-</section>
 </div>
+</section>
 
-<div class="split">
-<section class="panel timeline">
-<h2 class="panel-title">Career</h2>
-<ol>{{ range $i, $c := hugo.Data.career }}<li{{ if eq $i 0 }} class="current"{{ end }}><span class="years">{{ $c.years }}</span><span class="title">{{ $c.title }}</span></li>{{ end }}</ol>
-<a class="more" href="{{ site.Params.resume }}">Full resume →</a>
-</section>
-<section class="panel">
-<h2 class="panel-title">GitHub</h2>
-<dl class="meta">
-<div><dt>Public repos</dt><dd>{{ $s.github.repos }}</dd></div>
-<div><dt>Go repos</dt><dd>{{ $s.github.go_repos }}</dd></div>
-<div><dt>Since</dt><dd>{{ $s.github.since }}</dd></div>
-</dl>
-<h3 class="sub">Recent pushes</h3>
-<ul class="pushes">{{ range $s.github.recent }}<li><span class="muted">{{ .date }}</span><a href="{{ site.Params.github }}/{{ .name }}">{{ .name }}</a></li>{{ end }}</ul>
-</section>
+<section class="panel" id="journey">
+<div class="ph"><span class="t"><b>Journey</b> · recent activity</span><a class="more" href="{{ "journey/" | relURL }}">full log →</a></div>
+<div class="body">
+<div class="tlist">
+{{- range first 8 (sort hugo.Data.timeline "date" "desc") }}
+<div class="row"><span class="date">{{ .date }}</span><span class="src {{ .source }}">{{ .source }}</span><span class="what">{{ .text }}</span></div>
+{{- end }}
 </div>
-
-<section class="panel">
-<h2 class="panel-title">Bookshelf</h2>
-<p class="muted">{{ len $books }} books · {{ len (where $books "status" "read") }} read · {{ len (where $books "status" "reading") }} reading · {{ len (where $books "status" "shelf") }} on the shelf</p>
-{{ partial "books.html" . }}
-<a class="more" href="{{ "books/" | relURL }}">Full bookshelf →</a>
+</div>
 </section>
 
-<section class="panel">
-<h2 class="panel-title">Activity by source</h2>
-{{ partial "activity.html" . }}
+<section class="panel" id="certs">
+<div class="ph"><span class="t"><b>Certs</b> · {{ len $certs }}</span></div>
+<div class="body">
+<div class="certs">
+{{- range $certs }}
+<div class="cert"><span class="nm">{{ .name }}</span><span class="yr">{{ with .date }}{{ substr . 0 4 }}{{ else }}—{{ end }}</span><span class="pill {{ .status }}">{{ .status }}</span></div>
+{{- end }}
+</div>
+</div>
 </section>
+
+<section class="panel" id="career">
+<div class="ph"><span class="t"><b>Career</b></span><a class="more" href="{{ site.Params.resume }}">resume →</a></div>
+<div class="body">
+<div class="tlist career">
+{{- range $i, $c := hugo.Data.career }}
+<div class="row{{ if eq $i 0 }} current{{ end }}"><span class="date">{{ .years }}</span><span class="role">{{ .title }}</span></div>
+{{- end }}
+</div>
+</div>
+</section>
+
+<section class="panel" id="github">
+<div class="ph"><span class="t"><b>GitHub</b> · since {{ $s.github.since }}</span><a class="more" href="{{ site.Params.github }}">@{{ site.Params.handle }} ↗</a></div>
+<div class="gh">
+<div class="cell"><div class="big">{{ $s.github.repos }}</div><div class="lab">repos</div></div>
+<div class="cell"><div class="big">{{ $s.github.go_repos }}</div><div class="lab">go repos</div></div>
+<div class="cell"><div class="big">{{ $s.github.since }}</div><div class="lab">since</div></div>
+</div>
+<div class="gh-recent">
+{{- range $s.github.recent }}
+<div class="r"><b><a href="{{ site.Params.github }}/{{ .name }}">{{ .name }}</a></b> <span class="dt">pushed {{ .date }}</span></div>
+{{- end }}
+</div>
+</section>
+
+<section class="panel" id="books">
+<div class="ph"><span class="t"><b>Bookshelf</b></span><a class="more" href="{{ "books/" | relURL }}">all →</a></div>
+<div class="body books">
+<div class="line"><b>{{ len $books }} books</b> · {{ len (where $books "status" "read") }} read · {{ len (where $books "status" "reading") }} reading · {{ len (where $books "status" "shelf") }} on the shelf</div>
+<div class="spines">
+{{- $cols := slice "" "c-blue" "c-amber" }}
+{{- range $i, $b := first 3 $books }}
+<div class="spine {{ index $cols (mod $i 3) }}"><div class="bt">{{ $b.title }}</div><div class="ba">{{ $b.author }}</div></div>
+{{- end }}
+</div>
+</div>
+</section>
+
+</div>
+</div>
 {{ end }}

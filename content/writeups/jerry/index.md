@@ -7,13 +7,16 @@ os: windows
 difficulty: easy
 retired: true
 tags: [windows, tomcat, war, default-credentials, rce, msfvenom]
+map:
+  - { node: "attacker", detail: "10.10.15.124", as: attacker }
+  - { node: ":8080 · Tomcat manager", detail: "tomcat:s3cret", as: foothold, via: "default creds" }
+  - { node: "SYSTEM", detail: "JSP reverse-shell WAR", as: root, via: "deploy WAR" }
+mapcaption: "No privesc — Tomcat runs as SYSTEM, so the first shell is already SYSTEM."
 ---
 
 Jerry runs one service: an Apache Tomcat manager with default credentials. Log in, deploy a reverse-shell WAR, and the shell comes back as SYSTEM. There's no privilege escalation, and both flags sit in the same file.
 
 Flags are redacted.
-
-{{< cast >}}
 
 ## Recon
 

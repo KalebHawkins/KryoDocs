@@ -7,13 +7,17 @@ os: windows
 difficulty: easy
 retired: true
 tags: [windows, ftp, prtg, cve-2018-9276, metasploit, default-credentials]
+map:
+  - { node: "attacker", detail: "10.10.15.124", as: attacker }
+  - { node: ":21 · FTP", detail: "anonymous → user.txt", as: foothold, via: "anon login" }
+  - { node: ":80 · PRTG 18.1.37", detail: "config backup → PrTg@dmin2019", as: user, via: "leaked creds" }
+  - { node: "SYSTEM", detail: "authenticated RCE", as: root, via: "CVE-2018-9276" }
+mapcaption: "Two independent wins — anonymous FTP for the user flag, a leaked-then-guessed PRTG password for SYSTEM."
 ---
 
 Netmon is a Windows box with two separate, easy wins. Anonymous FTP serves the whole C: drive, so the user flag is a plain download. Port 80 runs an old build of PRTG Network Monitor that keeps its admin password in a configuration backup, and that password opens an authenticated remote-code-execution path that returns a shell as SYSTEM.
 
 Flags are redacted. HTB doesn't allow posting them.
-
-{{< cast >}}
 
 ## Recon
 

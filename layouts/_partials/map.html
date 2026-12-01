@@ -1,0 +1,23 @@
+{{- /* Attack-path map, driven by the page's `map:` front matter.
+       Each hop: {node, detail, as, via}. `as` is a privilege level:
+       attacker | foothold | svc | user | root — it colours the node. */ -}}
+{{- $hops := .Params.map }}
+{{- $cap := .Params.mapcaption }}
+{{- if $hops }}
+{{- $sym := dict "attacker" "»" "svc" "$" "foothold" "$" "user" "~" "root" "#" }}
+<div class="panel map">
+<div class="ph"><span class="t"><b>Box map</b> · attack path</span></div>
+<div class="map-body">
+<ol class="chain">
+{{- range $hops }}
+{{- $lvl := .as | default "svc" }}
+<li class="hop lvl-{{ $lvl }}">
+<span class="dot">{{ index $sym $lvl | default "•" }}</span>
+<span class="nd">{{ with .via }}<span class="via">{{ . }}</span>{{ end }}<span class="nm">{{ .node }}</span>{{ with .detail }}<span class="dt">{{ . }}</span>{{ end }}</span>
+</li>
+{{- end }}
+</ol>
+{{- with $cap }}<p class="map-cap">{{ . }}</p>{{ end }}
+</div>
+</div>
+{{- end }}

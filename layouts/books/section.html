@@ -1,21 +1,25 @@
 {{ define "main" }}
-{{ partial "breadcrumbs.html" . }}
-<article class="article">
-<header class="page-head"><h1 class="page-title">{{ .Title }}</h1></header>
-{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-{{ $books := hugo.Data.books }}
-<section class="panel"><h2 class="panel-title">Now</h2>{{ partial "books.html" . }}</section>
-{{ $topics := slice (dict "key" "go" "color" "blue") (dict "key" "gamedev-graphics" "color" "purple") (dict "key" "security" "color" "coral") (dict "key" "ai" "color" "amber") (dict "key" "other" "color" "accent") }}
+{{- $books := hugo.Data.books }}
+<div class="wrap">{{ partial "breadcrumbs.html" . }}</div>
+<div class="wrap fm"><h1>{{ .Title }}</h1>{{ with .Content }}<div class="one prose">{{ . }}</div>{{ end }}</div>
+<div class="wrap list">
 <section class="panel">
-<h2 class="panel-title">Read</h2>
-<div class="shelf">
-{{ range $topics }}{{ $t := . }}
-{{ with where (where $books "topic" $t.key) "status" "read" }}
-<div><h3 class="{{ $t.color }} shelf-topic">{{ $t.key }}</h3>
-<ul>{{ range . }}<li>{{ .title }} <span class="muted">· {{ .author }}</span></li>{{ end }}</ul></div>
-{{ end }}
-{{ end }}
-</div>
+<div class="ph"><span class="t"><b>Now</b> · reading &amp; shelf</span></div>
+<div class="body"><div class="certs">
+{{- range where $books "status" "reading" }}<div class="cert"><span class="nm">{{ .title }}</span><span class="yr">{{ .author }}</span><span class="pill active">reading</span></div>{{ end }}
+{{- range where $books "status" "shelf" }}<div class="cert"><span class="nm">{{ .title }}</span><span class="yr">{{ .author }}</span><span class="pill undated">shelf</span></div>{{ end }}
+</div></div>
 </section>
-</article>
+<section class="panel">
+<div class="ph"><span class="t"><b>Read</b> · {{ len (where $books "status" "read") }} · by topic</span></div>
+<div class="body"><div class="shelf">
+{{- $topics := slice (dict "key" "go" "name" "Go") (dict "key" "gamedev-graphics" "name" "Game dev & graphics") (dict "key" "security" "name" "Security") (dict "key" "ai" "name" "AI") (dict "key" "other" "name" "Other") }}
+{{- range $topics }}{{ $t := . }}
+{{- with where (where $books "topic" $t.key) "status" "read" }}
+<div><h3 class="shelf-topic">{{ $t.name }}</h3><ul>{{ range . }}<li>{{ .title }} <span class="by">· {{ .author }}</span></li>{{ end }}</ul></div>
+{{- end }}
+{{- end }}
+</div></div>
+</section>
+</div>
 {{ end }}

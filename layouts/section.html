@@ -1,13 +1,25 @@
 {{ define "main" }}
-{{ partial "breadcrumbs.html" . }}
-<article class="article">
-<header class="page-head"><h1 class="page-title">{{ .Title }}</h1>{{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}</header>
-{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+<div class="wrap">{{ partial "breadcrumbs.html" . }}</div>
+<div class="wrap fm">
+<h1>{{ .Title }}</h1>
+{{- with .Content }}<div class="one prose">{{ . }}</div>{{ end }}
+</div>
+<div class="wrap list">
 {{- $pages := cond (eq .Section "projects") .Pages.ByLastmod.Reverse .Pages.ByDate.Reverse }}
-{{- with $pages }}
-<div class="cards">{{ range . }}{{ partial "entry-card.html" . }}{{ end }}</div>
+{{- range $pages }}
+<div class="card">
+<div class="top">
+<span class="name"><a href="{{ .RelPermalink }}">{{ .Title }}</a></span>
+{{- with .Params.os }}<span class="chip {{ cond (eq . "windows") "win" "lin" }}">{{ . }}</span>{{ end }}
+{{- with .Params.difficulty }}<span class="chip diff-{{ . }}">{{ . }}</span>{{ end }}
+{{- with .Params.repo }}<span class="chip">Go</span>{{ end }}
+<span class="cdate">{{ if .Params.repo }}pushed {{ .Lastmod.Format "2006-01-02" }}{{ else }}{{ .Date.Format "2006-01-02" }}{{ end }}</span>
+</div>
+{{- with .Description }}<div class="desc">{{ . }}</div>{{ end }}
+{{- with .GetTerms "tags" }}<div class="tags">{{ range first 5 . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
+</div>
 {{- else }}
 <p class="muted">Nothing here yet.</p>
 {{- end }}
-</article>
+</div>
 {{ end }}
