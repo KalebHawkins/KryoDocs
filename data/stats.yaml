@@ -1,4 +1,4 @@
-updated: "2026-11-30"
+updated: "2026-12-02"
 activity_year: 2026
 htb:
     profile: https://app.hackthebox.com/users/2115544
@@ -18,9 +18,9 @@ github:
     repos: 14
     go_repos: 11
     recent:
+        - name: kryostate
+          date: "2026-12-01"
+        - name: resume
+          date: "2026-12-01"
         - name: KryoDocs
-          date: "2026-11-30"
-        - name: kryostats
-          date: "2026-11-29"
-        - name: clips
-          date: "2026-11-28"
+          date: "2026-12-01"
