@@ -16,7 +16,7 @@
 <span class="cdate">{{ if .Params.repo }}pushed {{ .Lastmod.Format "2006-01-02" }}{{ else }}{{ .Date.Format "2006-01-02" }}{{ end }}</span>
 </div>
 {{- with .Description }}<div class="desc">{{ . }}</div>{{ end }}
-{{- with .GetTerms "tags" }}<div class="tags">{{ range first 5 . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
+{{- with .GetTerms "tags" }}<div class="tags">{{ range first 5 . }}<a class="tag tag-{{ .LinkTitle | urlize }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
 </div>
 {{- else }}
 <p class="muted">Nothing here yet.</p>

@@ -3,6 +3,7 @@
 {{- $certs := hugo.Data.certs }}
 {{- $books := hugo.Data.books }}
 {{- $writeups := first 4 (sort (where site.RegularPages "Section" "writeups") "Date" "desc") }}
+{{- $notes := first 6 (sort (where site.RegularPages "Section" "notes") "Date" "desc") }}
 {{- $pct := 0 }}{{ with $s.htb.xp_next }}{{ if gt . 0 }}{{ $pct = math.Round (div (mul $s.htb.xp 100.0) .) }}{{ end }}{{ end }}
 
 <div class="wrap hero">
@@ -24,6 +25,7 @@
 <li><a href="#activity"><span class="node">▥</span><span class="pname">Activity</span></a></li>
 <li><a href="#writeups"><span class="node">▸</span><span class="pname">Write-ups</span></a></li>
 <li><a href="#projects"><span class="node">◆</span><span class="pname">Projects</span></a></li>
+<li><a href="#notes"><span class="node">§</span><span class="pname">Notes</span></a></li>
 <li><a href="#journey"><span class="node">△</span><span class="pname">Journey</span></a></li>
 <li><a href="#certs"><span class="node">⚑</span><span class="pname">Certs</span></a></li>
 <li><a href="#career"><span class="node">▦</span><span class="pname">Career</span></a></li>
@@ -86,6 +88,26 @@
 </div>
 {{- end }}{{ end }}
 </div>
+</div>
+</section>
+
+<section class="panel" id="notes">
+<div class="ph"><span class="t"><b>Notes</b> · recent</span><a class="more" href="{{ "notes/" | relURL }}">all →</a></div>
+<div class="body">
+{{- with $notes }}
+<div class="grid">
+{{- range . }}
+<div class="card">
+<div class="top">
+{{- with .GetTerms "tags" }}{{ range first 2 . }}<a class="chip tag-{{ .LinkTitle | urlize }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+<span class="cdate">{{ .Date.Format "2006-01-02" }}</span>
+</div>
+<h4><a class="stretch" href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+<div class="desc">{{ .Description }}</div>
+</div>
+{{- end }}
+</div>
+{{- else }}<p class="muted">Reference notes land here.</p>{{ end }}
 </div>
 </section>
 

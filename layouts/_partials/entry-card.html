@@ -3,7 +3,7 @@
 {{- with .Description }}<p class="card-summary">{{ . }}</p>{{ end }}
 <footer class="card-foot">
 <span class="card-period">{{ if .Params.repo }}Last push {{ .Lastmod.Format "2006-01-02" }}{{ else }}{{ .Date.Format "2006-01-02" }}{{ end }}{{ with .Params.kind }} · {{ . }}{{ end }}{{ with .Params.os }} · {{ . }}{{ end }}</span>
-{{- with .Params.tags }}<span class="tags">{{ range first 5 . }}<span class="tag">{{ . }}</span>{{ end }}</span>{{ end }}
+{{- with .GetTerms "tags" }}<span class="tags">{{ range first 5 . }}<a class="tag tag-{{ .LinkTitle | urlize }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</span>{{ end }}
 {{- with .Params.repo }}<a class="card-repo" href="{{ . }}">Repository</a>{{ end }}
 </footer>
 </article>

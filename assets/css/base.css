@@ -99,6 +99,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chip.diff-hard, .chip.diff-insane { color: var(--red); border-color: rgba(224,108,117,.35); }
 .tags .tag { font-family: var(--mono); font-size: .68rem; padding: .2em .6em; border-radius: 5px; border: 1px solid var(--line); color: var(--faint); background: var(--panel-2); }
 .tags .tag:hover { color: var(--fg); text-decoration: none; }
+.tag-accent, .tag-ai { color: var(--accent); border-color: rgba(76,194,168,.35); background: rgba(76,194,168,.08); }
+.tag-tools, .tag-go { color: var(--amber); border-color: rgba(216,166,87,.35); background: rgba(216,166,87,.08); }
+.tag-vllm, .tag-linux, .tag-podman { color: var(--blue); border-color: rgba(106,163,224,.35); background: rgba(106,163,224,.08); }
+.tag-litellm, .tag-windows, .tag-phpbash { color: var(--red); border-color: rgba(224,108,117,.35); background: rgba(224,108,117,.08); }
+.tag:hover { filter: brightness(1.12); text-decoration: none; }
 
 .badge { font-family: var(--mono); font-size: .64rem; padding: .14em .55em; border-radius: 20px; border: 1px solid currentColor; }
 .badge-done, .badge.done, .badge-active, .badge-maintained { color: var(--good); }

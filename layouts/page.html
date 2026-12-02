@@ -24,7 +24,7 @@
 </div>
 <h1>{{ .Title }}</h1>
 {{- with .Description }}<p class="one">{{ . }}</p>{{ end }}
-{{- with .GetTerms "tags" }}<div class="tags">{{ range . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
+{{- with .GetTerms "tags" }}<div class="tags">{{ range . }}<a class="tag tag-{{ .LinkTitle | urlize }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
 {{- with .Params.repo }}<div class="tags" style="margin-top:.6rem"><a class="btn" href="{{ . }}">Repository ↗</a></div>{{ end }}
 </div>
 

@@ -2,6 +2,6 @@
 {{ partial "breadcrumbs.html" . }}
 <article class="article">
 <h1 class="page-title">Tags</h1>
-<div class="filter">{{ range .Data.Terms.ByCount }}<a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} ({{ .Count }})</a>{{ end }}</div>
+<div class="filter">{{ range .Data.Terms.ByCount }}<a class="chip tag-{{ .Page.LinkTitle | urlize }}" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} ({{ .Count }})</a>{{ end }}</div>
 </article>
 {{ end }}
