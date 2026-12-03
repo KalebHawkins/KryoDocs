@@ -1,4 +1,4 @@
-updated: "2026-12-02"
+updated: "2026-12-03"
 activity_year: 2026
 htb:
     profile: https://app.hackthebox.com/users/2115544
@@ -15,12 +15,12 @@ htb:
 github:
     profile: https://github.com/KalebHawkins
     since: 2015
-    repos: 14
+    repos: 15
     go_repos: 11
     recent:
-        - name: kryostate
-          date: "2026-12-01"
-        - name: resume
-          date: "2026-12-01"
+        - name: litellm-lab
+          date: "2026-12-03"
+        - name: clips
+          date: "2026-12-03"
         - name: KryoDocs
-          date: "2026-12-01"
+          date: "2026-12-02"
