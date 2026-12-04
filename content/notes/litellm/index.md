@@ -14,21 +14,25 @@ This local setup will be using a NVIDIA GeForce RTX 3060 12GB VRAM.
 ## Architecture
 
 The chat model is `Qwen/Qwen3-8B-AWQ`. Embeddings are served by Hugging Face Text Embeddings Inference (TEI) with `Qwen/Qwen3-Embedding-0.6B`.
-LiteLLM provides one OpenAI-compatible gateway in front of both local inference APIs, and Qdrant provides persistent vector storage.
+LiteLLM provides an OpenAI-compatible gateway to both inference services and uses PostgreSQL for its database. Qdrant provides persistent vector storage separately from the LiteLLM gateway.
 Everything is containerized and hosted with Podman.
 
-The overall architecture will look like this.
+The Compose stack is wired together like this. LiteLLM uses Compose service names to reach its backends; Qdrant is an independent service.
 
 ```
-podman compose
-├── litellm          http://localhost:4000
-├── vllm             http://localhost:8000
-│     └── chat-default
-│         └── Qwen/Qwen3-8B-AWQ
-├── tei              http://localhost:8081
-│     └── embedding-default
-│         └── Qwen/Qwen3-Embedding-0.6B
-└── qdrant           http://localhost:6333
+Clients
+├── OpenAI-compatible API ──> litellm :4000
+│   ├── chat-default ───────> vllm-chat :8000
+│   │                         └── Qwen/Qwen3-8B-AWQ
+│   ├── embedding-default ──> tei :80 (host :8081)
+│   │                         └── Qwen/Qwen3-Embedding-0.6B
+│   └── PostgreSQL ─────────> db :5432
+└── Vector operations ──────> qdrant :6333
+
+Persistent data
+├── postgres_data volume ───> db
+├── ./models ───────────────> vllm-chat and tei
+└── ./qdrant ───────────────> qdrant
 ```
 
 ## Constraints
