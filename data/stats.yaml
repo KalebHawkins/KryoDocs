@@ -1,4 +1,4 @@
-updated: "2026-12-07"
+updated: "2026-12-08"
 activity_year: 2026
 htb:
     profile: https://app.hackthebox.com/users/2115544
@@ -18,9 +18,9 @@ github:
     repos: 15
     go_repos: 11
     recent:
-        - name: litellm-lab
-          date: "2026-12-06"
         - name: KryoDocs
+          date: "2026-12-07"
+        - name: litellm-lab
           date: "2026-12-06"
         - name: clips
           date: "2026-12-03"
