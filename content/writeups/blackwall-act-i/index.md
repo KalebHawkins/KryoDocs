@@ -273,6 +273,19 @@ redacted.
 
 Submitting the flag completes Act I.
 
+## Easter Eggs
+
+### The /ware/1337 Route
+
+The market has a hidden wares route at `/ware/1337`. Finding it unlocks an
+additional flag. The flag is redacted here.
+
+### Miku's Ring Zero Flag
+
+Miku has a repeated-message Easter egg. Ask her what the last thing she said
+was five times in a row. The fifth consecutive request unlocks the Ring Zero
+flag. The flag is redacted here.
+
 ## Notes
 
 - The source evidence confirms that invite validation is range-based and that
