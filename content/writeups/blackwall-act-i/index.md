@@ -1,5 +1,5 @@
 ---
-title: BlackWall Act I
+title: BlackWall Act I Bazaar
 date: 2026-12-13
 description: A story-driven CTF that moves from a forged invite to a negative wire transfer, a cracked operator password, and root command execution.
 kind: challenge
