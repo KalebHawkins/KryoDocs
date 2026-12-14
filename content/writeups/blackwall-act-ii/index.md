@@ -4,6 +4,7 @@ date: 2026-12-13
 description: A GraphQL password-reset flaw, transfer race, stored XSS, stolen operator session, and Node config-import execution lead to root.
 kind: challenge
 category: web
+platform: blackwall
 difficulty: hard
 retired: true
 draft: false
@@ -24,6 +25,9 @@ The old negative transfer issue is gone, but the new application still exposes
 several trust boundaries that can be chained into root command execution.
 
 Passwords, reset tokens, session cookies, and the final flag are redacted.
+
+Continue the trilogy with
+[BlackWall ACT III: The Voice Pattern](../blackwall-act-iii/).
 
 ## Recon
 

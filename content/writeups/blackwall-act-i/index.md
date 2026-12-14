@@ -4,6 +4,7 @@ date: 2026-12-13
 description: A story-driven CTF that moves from a forged invite to a negative wire transfer, a cracked operator password, and root command execution.
 kind: challenge
 category: web
+platform: blackwall
 difficulty: medium
 retired: true
 draft: false
@@ -24,6 +25,8 @@ execution as root through the operator's relay monitor.
 
 Credentials, password hashes, the recovered pepper, and the final flag are
 redacted.
+
+Continue the trilogy with [BlackWall ACT II Reboot](../blackwall-act-ii/).
 
 ## Recon
 

@@ -16,7 +16,7 @@
 {{- with .Params.os }}<span class="chip {{ cond (eq . "windows") "win" "lin" }}">{{ . }}</span>{{ end }}
 {{- with .Params.difficulty }}<span class="chip diff-{{ . }}">{{ . }}</span>{{ end }}
 {{- if .Params.retired }}<span class="chip">retired</span>{{ end }}
-<span class="chip">HTB</span>
+{{- if ne (.Params.platform | default "") "blackwall" }}<span class="chip">HTB</span>{{ end }}
 {{- else }}
 {{- with .Params.kind }}<span class="chip">{{ . }}</span>{{ end }}
 {{- with .Params.repo }}<span class="chip">Go</span>{{ end }}
