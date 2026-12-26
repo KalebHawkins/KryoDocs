@@ -252,3 +252,6 @@
 - date: "2026-12-23"
   source: labs
   text: "Machine: Baby"
+- date: "2026-12-25"
+  source: labs
+  text: "Machine: Remote"
